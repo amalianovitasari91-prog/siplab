@@ -9,16 +9,29 @@ NIM 202553091 - Varian SIPLab - Java Swing + MySQL (JDBC) + OpenPDF
 - Visual Studio Code + Extension Pack for Java
 - MySQL 8 (mulai dipakai Hari 2)
 
-## Cara menjalankan (status Hari 1: demo konsol)
+## Konfigurasi MySQL
+1. Pastikan MySQL 8 berjalan, lalu jalankan script (membuat database `siplab` beserta data contoh):
+   ```bash
+   mysql -u root -p < database/siplab.sql
+   ```
+2. Buka `src/main/resources/db.properties`, sesuaikan `db.user` dan `db.password`.
+   (File contoh: `db.properties.example`.)
+
+## Cara menjalankan
 ```bash
 mvn compile
 mvn exec:java
 ```
 Atau di VS Code: buka `src/main/java/com/siplab/Main.java`, klik **Run**.
+Login bawaan: username `admin`, password `admin123`.
 
-## Konfigurasi MySQL (dipakai mulai Hari 2)
-1. Jalankan script `database/siplab.sql` di MySQL.
-2. Salin `src/main/resources/db.properties.example` menjadi `db.properties`, lalu isi user/password.
+Demo konsol polymorphism (Hari 1):
+```bash
+mvn exec:java -Dexec.args="--demo"
+```
+
+## Pesan bila MySQL tidak terhubung
+Aplikasi menampilkan dialog "Koneksi database gagal" berisi petunjuk, bukan stack trace.
 
 ## Struktur package
 ```
@@ -26,15 +39,15 @@ com.siplab
  |- Main
  |- model     Anggota, Mahasiswa, Dosen, Alat, AlatElektronik, AlatNonElektronik,
  |            Petugas, Peminjaman, DetailPeminjaman
- |- dao       (Hari 2+) Dao<T>, AnggotaDao, AlatDao, PeminjamanDao
- |- service   (Hari 4)  PeminjamanService
- |- view      (Hari 2+) form Swing
- |- util      (Hari 2)  Koneksi
+ |- dao       Dao<T>, AnggotaDao, PetugasDao (Hari 2) | AlatDao (Hari 3) | PeminjamanDao (Hari 4)
+ |- service   (Hari 4) PeminjamanService
+ |- view      LoginForm, MenuUtama, FormAnggota (Hari 2) | FormAlat, FormTransaksi (Hari 3-4)
+ |- util      Koneksi, Sesi, Validasi
 ```
 
 ## Progres harian
 - [x] Hari 1: setup, Class Diagram, ERD, class model, demo polymorphism
-- [ ] Hari 2: SQL, Koneksi, Dao, login, menu, CRUD Anggota
+- [x] Hari 2: SQL, Koneksi, Dao, login, menu, CRUD Anggota
 - [ ] Hari 3: CRUD Alat, validasi, pencarian
 - [ ] Hari 4: transaksi master-detail, denda, commit/rollback
 - [ ] Hari 5: laporan, exception handling, pengujian, refactoring

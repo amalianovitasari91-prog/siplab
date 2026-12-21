@@ -1,3 +1,4 @@
-db.url=jdbc:mysql://localhost:3306/siplab
+# Konfigurasi koneksi MySQL - sesuaikan user dan password dengan MySQL di komputermu
+db.url=jdbc:mysql://localhost:3307/siplab?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Jakarta
 db.user=root
 db.password=

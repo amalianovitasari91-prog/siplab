@@ -61,6 +61,12 @@ public abstract class Anggota {
     /** Nilai kolom 'jenis' di tabel anggota. */
     public abstract String getJenis();
 
+    /** Nomor induk: NIM untuk mahasiswa, NIDN untuk dosen. */
+    public abstract String getNomorInduk();
+
+    /** Asal: prodi untuk mahasiswa, unit untuk dosen. */
+    public abstract String getUnitAsal();
+
     @Override
     public String toString() {
         return getJenis() + " - " + nama;
