@@ -22,4 +22,22 @@ public final class Validasi {
         }
         return v;
     }
+
+    /** Input wajib berupa bilangan bulat (boleh negatif; aturan nilai ditentukan setter model). */
+    public static int bilanganBulat(String nilai, String label) {
+        String v = wajibIsi(nilai, label);
+        try {
+            return Integer.parseInt(v);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(label + " harus berupa bilangan bulat");
+        }
+    }
+
+    /** Panjang input tidak boleh melebihi batas kolom database. */
+    public static String maksPanjang(String nilai, String label, int max) {
+        if (nilai.length() > max) {
+            throw new IllegalArgumentException(label + " maksimal " + max + " karakter");
+        }
+        return nilai;
+    }
 }

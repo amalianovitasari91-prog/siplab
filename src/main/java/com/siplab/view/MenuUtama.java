@@ -38,7 +38,7 @@ public class MenuUtama extends JFrame {
         JMenuItem miAnggota = new JMenuItem("Anggota");
         JMenuItem miAlat = new JMenuItem("Alat");
         miAnggota.addActionListener(e -> new FormAnggota().setVisible(true));
-        miAlat.addActionListener(e -> segera("Form Alat"));
+        miAlat.addActionListener(e -> new FormAlat().setVisible(true));
         master.add(miAnggota);
         master.add(miAlat);
 

@@ -132,6 +132,7 @@ public class FormAnggota extends JFrame {
     }
 
     private void pasangEvent() {
+        txtCari.addActionListener(e -> cari());   // tombol Enter = Cari
         cmbJenis.addActionListener(e -> {
             boolean dosen = "DOSEN".equals(cmbJenis.getSelectedItem());
             lblNimNidn.setText(dosen ? "NIDN" : "NIM");
