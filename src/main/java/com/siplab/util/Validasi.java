@@ -1,5 +1,8 @@
 package com.siplab.util;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+
 /** Validasi input form. Semua method melempar IllegalArgumentException berisi pesan ramah. */
 public final class Validasi {
     private Validasi() {
@@ -39,5 +42,15 @@ public final class Validasi {
             throw new IllegalArgumentException(label + " maksimal " + max + " karakter");
         }
         return nilai;
+    }
+
+    /** Tanggal wajib berformat yyyy-MM-dd, contoh 2026-12-22. */
+    public static LocalDate tanggal(String nilai, String label) {
+        String v = wajibIsi(nilai, label);
+        try {
+            return LocalDate.parse(v);
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException(label + " harus berformat yyyy-MM-dd, contoh 2026-12-22");
+        }
     }
 }

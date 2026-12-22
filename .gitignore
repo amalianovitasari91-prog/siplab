@@ -5,3 +5,4 @@ target/
 *.log
 # jangan commit password asli
 src/main/resources/db.properties
+hs_err_pid*.log

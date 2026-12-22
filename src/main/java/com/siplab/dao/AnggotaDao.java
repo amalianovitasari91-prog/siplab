@@ -138,13 +138,13 @@ public class AnggotaDao implements Dao<Anggota> {
     private List<Anggota> bacaDaftar(ResultSet rs) throws SQLException {
         List<Anggota> hasil = new ArrayList<>();
         while (rs.next()) {
-            hasil.add(bacaBaris(rs));
+            hasil.add(petakan(rs));
         }
         return hasil;
     }
 
-    /** Kolom 'jenis' menentukan subclass yang dibuat (disimpan sebagai tipe Anggota = upcasting). */
-    private Anggota bacaBaris(ResultSet rs) throws SQLException {
+    /** Kolom 'jenis' menentukan subclass yang dibuat (disimpan sebagai tipe Anggota = upcasting). Dipakai ulang oleh PeminjamanDao. */
+    static Anggota petakan(ResultSet rs) throws SQLException {
         int id = rs.getInt("id");
         String nama = rs.getString("nama");
         String noHp = rs.getString("no_hp");

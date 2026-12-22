@@ -44,7 +44,7 @@ public class MenuUtama extends JFrame {
 
         JMenu transaksi = new JMenu("Transaksi");
         JMenuItem miPinjam = new JMenuItem("Peminjaman / Pengembalian");
-        miPinjam.addActionListener(e -> segera("Form Transaksi"));
+        miPinjam.addActionListener(e -> new FormTransaksi().setVisible(true));
         transaksi.add(miPinjam);
 
         JMenu laporan = new JMenu("Laporan");
