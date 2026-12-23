@@ -4,6 +4,7 @@ import com.siplab.model.Alat;
 import com.siplab.model.DetailPeminjaman;
 import com.siplab.model.Peminjaman;
 import com.siplab.model.Petugas;
+import com.siplab.model.RekapAnggota;
 import com.siplab.model.RingkasanPeminjaman;
 import com.siplab.util.Koneksi;
 
@@ -12,6 +13,7 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -73,10 +75,14 @@ public class PeminjamanDao {
             }
             ps.executeBatch();
         }
-        try (PreparedStatement ps = c.prepareStatement("UPDATE peminjaman SET status = ? WHERE no = ?")) {
+        try (PreparedStatement ps = c.prepareStatement(
+                "UPDATE peminjaman SET status = ? WHERE no = ? AND status = 'DIPINJAM'")) {
             ps.setString(1, p.getStatus());
             ps.setString(2, p.getNo());
-            ps.executeUpdate();
+            if (ps.executeUpdate() == 0) {
+                // sudah dikembalikan dari jendela lain: service akan rollback, stok tidak dobel
+                throw new SQLException("Transaksi " + p.getNo() + " sudah dikembalikan");
+            }
         }
     }
 
@@ -97,6 +103,31 @@ public class PeminjamanDao {
                 hasil.add(new RingkasanPeminjaman(rs.getString("no"), rs.getDate("tanggal").toLocalDate(),
                         rs.getString("nama"), rs.getString("status"),
                         rs.getInt("total_alat"), rs.getInt("total_denda")));
+            }
+        }
+        return hasil;
+    }
+
+    /** L2: rekap per anggota pada rentang tanggal (JOIN 3 tabel + COUNT/SUM/GROUP BY). */
+    public List<RekapAnggota> rekapPeriode(LocalDate awal, LocalDate akhir) throws SQLException {
+        String sql = "SELECT a.nama, a.jenis, COUNT(DISTINCT p.no) AS jumlah_transaksi, "
+                + "SUM(d.jumlah) AS total_alat, SUM(d.denda) AS total_denda "
+                + "FROM peminjaman p "
+                + "JOIN anggota a ON a.id = p.id_anggota "
+                + "JOIN detail_peminjaman d ON d.no_peminjaman = p.no "
+                + "WHERE p.tanggal BETWEEN ? AND ? "
+                + "GROUP BY a.id, a.nama, a.jenis "
+                + "ORDER BY jumlah_transaksi DESC, a.nama";
+        List<RekapAnggota> hasil = new ArrayList<>();
+        try (Connection c = Koneksi.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setDate(1, Date.valueOf(awal));
+            ps.setDate(2, Date.valueOf(akhir));
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    hasil.add(new RekapAnggota(rs.getString("nama"), rs.getString("jenis"),
+                            rs.getInt("jumlah_transaksi"), rs.getInt("total_alat"), rs.getInt("total_denda")));
+                }
             }
         }
         return hasil;

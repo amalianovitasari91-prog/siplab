@@ -42,7 +42,9 @@ com.siplab
  |- dao       Dao<T>, AnggotaDao, PetugasDao (Hari 2) | AlatDao (Hari 3) | PeminjamanDao (Hari 4)
  |- service   PeminjamanService (Hari 4)
  |- view      LoginForm, MenuUtama, FormAnggota (Hari 2) | FormAlat (Hari 3) | FormTransaksi (Hari 4)
- |- util      Koneksi, Sesi, Validasi
+ |- util      Koneksi, Sesi, Validasi, Format, LaporanPdf
+
+Hari 5: view/FormLaporan, view/Ui, model/RekapAnggota
 ```
 
 ## Progres harian
@@ -50,4 +52,4 @@ com.siplab
 - [x] Hari 2: SQL, Koneksi, Dao, login, menu, CRUD Anggota
 - [x] Hari 3: CRUD Alat, validasi, pencarian
 - [x] Hari 4: transaksi master-detail, denda, commit/rollback
-- [ ] Hari 5: laporan, exception handling, pengujian, refactoring
+- [x] Hari 5: laporan, exception handling, pengujian, refactoring

@@ -12,7 +12,7 @@ import javax.swing.SwingConstants;
 import java.awt.Dimension;
 import java.awt.Font;
 
-/** Menu utama aplikasi. Form Alat, Transaksi, dan Laporan menyusul pada hari berikutnya. */
+/** Menu utama aplikasi. */
 public class MenuUtama extends JFrame {
     public MenuUtama() {
         super("SIPLab - Sistem Informasi Peminjaman Alat Laboratorium");
@@ -26,6 +26,7 @@ public class MenuUtama extends JFrame {
         sambutan.setFont(sambutan.getFont().deriveFont(Font.PLAIN, 14f));
         setContentPane(sambutan);
 
+        Ui.rapikan(this, "SIPLab");
         setPreferredSize(new Dimension(640, 400));
         pack();
         setLocationRelativeTo(null);
@@ -50,8 +51,8 @@ public class MenuUtama extends JFrame {
         JMenu laporan = new JMenu("Laporan");
         JMenuItem miBukti = new JMenuItem("Bukti Peminjaman");
         JMenuItem miRekap = new JMenuItem("Rekap per Periode");
-        miBukti.addActionListener(e -> segera("Laporan bukti peminjaman"));
-        miRekap.addActionListener(e -> segera("Laporan rekap periode"));
+        miBukti.addActionListener(e -> new FormLaporan(0).setVisible(true));
+        miRekap.addActionListener(e -> new FormLaporan(1).setVisible(true));
         laporan.add(miBukti);
         laporan.add(miRekap);
 
@@ -78,10 +79,5 @@ public class MenuUtama extends JFrame {
         bar.add(laporan);
         bar.add(keluar);
         return bar;
-    }
-
-    private void segera(String nama) {
-        JOptionPane.showMessageDialog(this, nama + " dikerjakan pada hari berikutnya.",
-                "Segera hadir", JOptionPane.INFORMATION_MESSAGE);
     }
 }

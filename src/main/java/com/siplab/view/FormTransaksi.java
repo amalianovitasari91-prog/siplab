@@ -54,15 +54,15 @@ public class FormTransaksi extends JFrame {
     private final JComboBox<Alat> cmbAlat = new JComboBox<>();
     private final JTextField txtJumlah = new JTextField("1", 6);
     private final List<DetailPeminjaman> draft = new ArrayList<>();
-    private final DefaultTableModel modelDraft = buatModel("Kode", "Nama alat", "Jenis", "Jumlah");
+    private final DefaultTableModel modelDraft = Ui.modelTabel("Kode", "Nama alat", "Jenis", "Jumlah");
     private final JTable tblDraft = new JTable(modelDraft);
 
     // ----- tab 2: pengembalian -----
     private final DefaultTableModel modelRiwayat =
-            buatModel("No", "Tanggal", "Anggota", "Status", "Total alat", "Total denda");
+            Ui.modelTabel("No", "Tanggal", "Anggota", "Status", "Total alat", "Total denda");
     private final JTable tblRiwayat = new JTable(modelRiwayat);
     private final DefaultTableModel modelDetail =
-            buatModel("Kode", "Nama alat", "Jenis", "Jumlah", "Tgl kembali", "Denda");
+            Ui.modelTabel("Kode", "Nama alat", "Jenis", "Jumlah", "Tgl kembali", "Denda");
     private final JTextField txtTglKembali = new JTextField(LocalDate.now().toString(), 12);
     private final JLabel lblInfo = new JLabel(" ");
     private List<RingkasanPeminjaman> riwayat = new ArrayList<>();
@@ -78,6 +78,7 @@ public class FormTransaksi extends JFrame {
         setContentPane(tab);
 
         pasangEvent();
+        Ui.rapikan(this, "Transaksi Peminjaman");
         setPreferredSize(new Dimension(900, 640));
         pack();
         setLocationRelativeTo(null);
@@ -175,15 +176,6 @@ public class FormTransaksi extends JFrame {
         JButton b = new JButton(teks);
         b.addActionListener(aksi);
         return b;
-    }
-
-    private static DefaultTableModel buatModel(String... kolom) {
-        return new DefaultTableModel(kolom, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
     }
 
     private void pasangEvent() {
@@ -402,15 +394,14 @@ public class FormTransaksi extends JFrame {
     // =====================================================================
 
     private void info(String pesan) {
-        JOptionPane.showMessageDialog(this, pesan, "Informasi", JOptionPane.INFORMATION_MESSAGE);
+        Ui.info(this, pesan);
     }
 
     private void peringatan(String pesan) {
-        JOptionPane.showMessageDialog(this, pesan, "Peringatan", JOptionPane.WARNING_MESSAGE);
+        Ui.peringatan(this, pesan);
     }
 
     private void galat(SQLException ex) {
-        JOptionPane.showMessageDialog(this, Koneksi.pesanRamah(ex), "Kesalahan database",
-                JOptionPane.ERROR_MESSAGE);
+        Ui.galat(this, ex);
     }
 }

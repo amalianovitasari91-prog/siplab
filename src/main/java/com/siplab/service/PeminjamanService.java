@@ -6,6 +6,7 @@ import com.siplab.model.Anggota;
 import com.siplab.model.DetailPeminjaman;
 import com.siplab.model.Peminjaman;
 import com.siplab.model.Petugas;
+import com.siplab.model.RekapAnggota;
 import com.siplab.model.RingkasanPeminjaman;
 import com.siplab.util.Koneksi;
 
@@ -87,6 +88,13 @@ public class PeminjamanService {
 
     public List<RingkasanPeminjaman> daftarTransaksi() throws SQLException {
         return peminjamanDao.cariRingkasan();
+    }
+
+    public List<RekapAnggota> rekapPeriode(LocalDate awal, LocalDate akhir) throws SQLException {
+        if (akhir.isBefore(awal)) {
+            throw new IllegalArgumentException("Tanggal akhir tidak boleh sebelum tanggal awal");
+        }
+        return peminjamanDao.rekapPeriode(awal, akhir);
     }
 
     // ---------- aturan bisnis ----------

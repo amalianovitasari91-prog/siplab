@@ -61,6 +61,7 @@ public class LoginForm extends JFrame {
         panel.add(tombol, g);
 
         setContentPane(panel);
+        Ui.rapikan(this, null);
         pack();
         setResizable(false);
         setLocationRelativeTo(null);

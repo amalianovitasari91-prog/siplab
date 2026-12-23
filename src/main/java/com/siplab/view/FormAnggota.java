@@ -63,6 +63,7 @@ public class FormAnggota extends JFrame {
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setContentPane(buatPanel());
         pasangEvent();
+        Ui.rapikan(this, "Data Anggota");
         setPreferredSize(new Dimension(820, 560));
         pack();
         setLocationRelativeTo(null);
@@ -273,15 +274,14 @@ public class FormAnggota extends JFrame {
     // ---------- pesan ----------
 
     private void info(String pesan) {
-        JOptionPane.showMessageDialog(this, pesan, "Informasi", JOptionPane.INFORMATION_MESSAGE);
+        Ui.info(this, pesan);
     }
 
     private void peringatan(String pesan) {
-        JOptionPane.showMessageDialog(this, pesan, "Peringatan", JOptionPane.WARNING_MESSAGE);
+        Ui.peringatan(this, pesan);
     }
 
     private void galat(SQLException ex) {
-        JOptionPane.showMessageDialog(this, Koneksi.pesanRamah(ex), "Kesalahan database",
-                JOptionPane.ERROR_MESSAGE);
+        Ui.galat(this, ex);
     }
 }
